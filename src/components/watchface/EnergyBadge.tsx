@@ -56,8 +56,7 @@ export function EnergyBadge({ energy, ambient = false }: Props) {
               style={{
                 width: 4,
                 height: i < filled ? 8 : 5,
-                background:
-                  i < filled ? "var(--wf-accent)" : "var(--wf-hairline-strong)",
+                background: i < filled ? "var(--wf-accent)" : "var(--wf-hairline-strong)",
                 opacity: i < filled ? 1 : 0.9,
                 transition: "height 200ms ease, background 200ms ease",
               }}

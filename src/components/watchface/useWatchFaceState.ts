@@ -14,10 +14,7 @@ export function useWatchFaceState(ambient: boolean) {
 
   useEffect(() => {
     setNow(new Date());
-    const id = window.setInterval(
-      () => setNow(new Date()),
-      ambient ? 60_000 : 1_000,
-    );
+    const id = window.setInterval(() => setNow(new Date()), ambient ? 60_000 : 1_000);
     return () => window.clearInterval(id);
   }, [ambient]);
 

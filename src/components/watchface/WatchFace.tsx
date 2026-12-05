@@ -12,16 +12,7 @@ interface Props {
 }
 
 export function WatchFace({ state, size = 480 }: Props) {
-  const {
-    now,
-    use24Hour,
-    battery,
-    energy,
-    steps,
-    temperatureC,
-    carId,
-    ambient,
-  } = state;
+  const { now, use24Hour, battery, energy, steps, temperatureC, carId, ambient } = state;
 
   const metrics: MetricSpec[] = [
     { label: "KROKI", value: steps.toLocaleString("pl-PL") },
@@ -47,11 +38,7 @@ export function WatchFace({ state, size = 480 }: Props) {
       <div className="wf-dial">
         {!ambient && <div className="wf-glow" aria-hidden />}
 
-        <TickRing
-          minute={now.getMinutes()}
-          second={now.getSeconds()}
-          ambient={ambient}
-        />
+        <TickRing minute={now.getMinutes()} second={now.getSeconds()} ambient={ambient} />
 
         <div className="absolute left-0 right-0" style={{ top: 62 }}>
           <div className="flex justify-center">
@@ -90,10 +77,7 @@ export function WatchFace({ state, size = 480 }: Props) {
           </div>
         )}
 
-        <div
-          className="absolute left-0 right-0"
-          style={{ top: ambient ? 300 : 334 }}
-        >
+        <div className="absolute left-0 right-0" style={{ top: ambient ? 300 : 334 }}>
           <TimeDisplay now={now} use24Hour={use24Hour} ambient={ambient} />
         </div>
 

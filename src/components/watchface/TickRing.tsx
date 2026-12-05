@@ -36,7 +36,7 @@ export function TickRing({ minute, second, ambient = false }: Props) {
 
       {ticks.map((i) => {
         const isMajor = i % 5 === 0;
-        const dist = Math.abs(((i - minute + 60) % 60 + 30) % 60 - 30);
+        const dist = Math.abs(((((i - minute + 60) % 60) + 30) % 60) - 30);
         const near = dist <= 2;
         const len = isMajor ? 14 : near ? 11 : 7;
         const p1 = polar(R_OUTER, i * 6);
