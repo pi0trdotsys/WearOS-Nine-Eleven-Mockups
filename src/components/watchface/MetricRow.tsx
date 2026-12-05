@@ -39,8 +39,7 @@ export function MetricRow({ metrics, ambient = false }: Props) {
                 fontSize: 26,
                 lineHeight: 1,
                 letterSpacing: "-0.01em",
-                color:
-                  m.accent && !ambient ? "var(--wf-accent)" : "var(--wf-ink)",
+                color: m.accent && !ambient ? "var(--wf-accent)" : "var(--wf-ink)",
                 opacity: ambient ? 0.8 : 1,
               }}
             >

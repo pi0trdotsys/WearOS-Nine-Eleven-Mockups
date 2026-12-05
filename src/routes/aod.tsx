@@ -31,10 +31,7 @@ function AodPreview() {
   const { state, setCarId } = useWatchFaceState(true);
 
   return (
-    <main
-      className="min-h-screen px-6 py-12"
-      style={{ background: "var(--studio-bg)" }}
-    >
+    <main className="min-h-screen px-6 py-12" style={{ background: "var(--studio-bg)" }}>
       <div className="mx-auto flex max-w-3xl flex-col items-center gap-12">
         <header className="text-center">
           <p

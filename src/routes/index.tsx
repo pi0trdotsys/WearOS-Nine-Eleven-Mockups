@@ -16,8 +16,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Apex Dial — main watch face mockup" },
       {
         property: "og:description",
-        content:
-          "Interactive Wear OS watch face mockup with supercar and classic-car silhouettes.",
+        content: "Interactive Wear OS watch face mockup with supercar and classic-car silhouettes.",
       },
     ],
   }),
@@ -31,10 +30,7 @@ function MainFacePreview() {
   const classic = CARS.filter((c) => c.era === "classic");
 
   return (
-    <main
-      className="min-h-screen px-6 py-12"
-      style={{ background: "var(--studio-bg)" }}
-    >
+    <main className="min-h-screen px-6 py-12" style={{ background: "var(--studio-bg)" }}>
       <div className="mx-auto flex max-w-5xl flex-col items-center gap-12">
         <header className="text-center">
           <p
@@ -67,18 +63,8 @@ function MainFacePreview() {
         <section className="w-full max-w-xl">
           <ControlLabel>Sylwetka</ControlLabel>
           <div className="mt-3 grid gap-4 sm:grid-cols-2">
-            <CarGroup
-              title="Nowoczesne"
-              cars={modern}
-              current={state.carId}
-              onSelect={setCarId}
-            />
-            <CarGroup
-              title="Klasyki"
-              cars={classic}
-              current={state.carId}
-              onSelect={setCarId}
-            />
+            <CarGroup title="Nowoczesne" cars={modern} current={state.carId} onSelect={setCarId} />
+            <CarGroup title="Klasyki" cars={classic} current={state.carId} onSelect={setCarId} />
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-10 gap-y-6">
@@ -94,10 +80,7 @@ function MainFacePreview() {
                       fontFamily: "var(--font-wf-mono)",
                       letterSpacing: "0.14em",
                       border: `1px solid ${state.use24Hour === v ? "var(--wf-accent)" : "var(--wf-hairline-strong)"}`,
-                      color:
-                        state.use24Hour === v
-                          ? "var(--wf-accent)"
-                          : "var(--wf-ink-muted)",
+                      color: state.use24Hour === v ? "var(--wf-accent)" : "var(--wf-ink-muted)",
                     }}
                   >
                     {v ? "24H" : "12H"}
@@ -107,9 +90,7 @@ function MainFacePreview() {
             </div>
 
             <div className="min-w-[180px] flex-1">
-              <ControlLabel>
-                Bateria · {Math.round(state.battery * 100)}%
-              </ControlLabel>
+              <ControlLabel>Bateria · {Math.round(state.battery * 100)}%</ControlLabel>
               <input
                 type="range"
                 min={0}
