@@ -27,7 +27,7 @@ In English: redesign and improve the UX/UI of this Wear OS app with silhouettes 
 
 ## Getting started
 
-You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+You need Node.js and npm - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
 ```sh
 git clone https://github.com/pi0trdotsys/WearOS-Nine-Eleven-Mockups.git
