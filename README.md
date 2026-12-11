@@ -52,4 +52,4 @@ Active
 
 ## License
 
-No license file yet.
+MIT - see [LICENSE](LICENSE).
