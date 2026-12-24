@@ -1,26 +1,26 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { CARS } from "@/components/watchface/cars";
 import { WatchFace } from "@/components/watchface/WatchFace";
 import { WatchShell } from "@/components/watchface/WatchShell";
 import { useWatchFaceState } from "@/components/watchface/useWatchFaceState";
+import { tr, useLanguage } from "@/lib/language";
 
 export const Route = createFileRoute("/aod")({
   head: () => ({
     meta: [
-      { title: "Apex Dial — always-on display mockup" },
+      { title: tr("aodTitle") },
       {
         name: "description",
-        content:
-          "Ambient variant of the Apex Dial watch face: pure black, outline silhouette, minimal pixel coverage for burn-in safety.",
+        content: tr("aodDescription"),
       },
       {
         property: "og:title",
-        content: "Apex Dial — always-on display mockup",
+        content: tr("aodTitle"),
       },
       {
         property: "og:description",
-        content:
-          "Ambient Wear OS watch face variant with outline-only car silhouette and low pixel coverage.",
+        content: tr("aodShortDescription"),
       },
     ],
   }),
@@ -29,6 +29,7 @@ export const Route = createFileRoute("/aod")({
 
 function AodPreview() {
   const { state, setCarId } = useWatchFaceState(true);
+  const { tr } = useLanguage();
 
   return (
     <main className="min-h-screen px-6 py-12" style={{ background: "var(--studio-bg)" }}>
@@ -42,7 +43,7 @@ function AodPreview() {
               color: "var(--wf-ink-muted)",
             }}
           >
-            Ambient · 1 Hz · outline only
+            {tr("aodNote")}
           </p>
           <h1
             className="mt-3 text-4xl"
@@ -52,7 +53,7 @@ function AodPreview() {
               color: "var(--wf-ink)",
             }}
           >
-            Always-On Display
+            {tr("aodHeading")}
           </h1>
         </header>
 
@@ -75,7 +76,7 @@ function AodPreview() {
                   color: active ? "var(--wf-accent)" : "var(--wf-ink-muted)",
                 }}
               >
-                {car.name}
+                {tr(car.name)}
               </button>
             );
           })}
@@ -91,8 +92,10 @@ function AodPreview() {
             color: "var(--wf-ink)",
           }}
         >
-          ← EKRAN GŁÓWNY
+          ← {tr("mainScreen")}
         </Link>
+
+        <LanguageSwitch />
       </div>
     </main>
   );

@@ -1,22 +1,23 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { CARS } from "@/components/watchface/cars";
 import { WatchFace } from "@/components/watchface/WatchFace";
 import { WatchShell } from "@/components/watchface/WatchShell";
 import { useWatchFaceState } from "@/components/watchface/useWatchFaceState";
+import { tr, useLanguage } from "@/lib/language";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Apex Dial — main watch face mockup" },
+      { title: tr("mainTitle") },
       {
         name: "description",
-        content:
-          "Interactive Wear OS watch face mockup: minute ring, energy readout, supercar and classic silhouettes, condensed time.",
+        content: tr("mainDescription"),
       },
-      { property: "og:title", content: "Apex Dial — main watch face mockup" },
+      { property: "og:title", content: tr("mainTitle") },
       {
         property: "og:description",
-        content: "Interactive Wear OS watch face mockup with supercar and classic-car silhouettes.",
+        content: tr("mainShortDescription"),
       },
     ],
   }),
@@ -25,6 +26,7 @@ export const Route = createFileRoute("/")({
 
 function MainFacePreview() {
   const { state, setUse24Hour, setCarId, setBattery } = useWatchFaceState(false);
+  const { tr } = useLanguage();
 
   const modern = CARS.filter((c) => c.era === "modern");
   const classic = CARS.filter((c) => c.era === "classic");
@@ -61,15 +63,25 @@ function MainFacePreview() {
         </WatchShell>
 
         <section className="w-full max-w-xl">
-          <ControlLabel>Sylwetka</ControlLabel>
+          <ControlLabel>{tr("silhouette")}</ControlLabel>
           <div className="mt-3 grid gap-4 sm:grid-cols-2">
-            <CarGroup title="Nowoczesne" cars={modern} current={state.carId} onSelect={setCarId} />
-            <CarGroup title="Klasyki" cars={classic} current={state.carId} onSelect={setCarId} />
+            <CarGroup
+              title={tr("modern")}
+              cars={modern}
+              current={state.carId}
+              onSelect={setCarId}
+            />
+            <CarGroup
+              title={tr("classics")}
+              cars={classic}
+              current={state.carId}
+              onSelect={setCarId}
+            />
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-10 gap-y-6">
             <div>
-              <ControlLabel>Format</ControlLabel>
+              <ControlLabel>{tr("format")}</ControlLabel>
               <div className="mt-3 flex gap-2">
                 {[true, false].map((v) => (
                   <button
@@ -90,7 +102,9 @@ function MainFacePreview() {
             </div>
 
             <div className="min-w-[180px] flex-1">
-              <ControlLabel>Bateria · {Math.round(state.battery * 100)}%</ControlLabel>
+              <ControlLabel>
+                {tr("battery")} · {Math.round(state.battery * 100)}%
+              </ControlLabel>
               <input
                 type="range"
                 min={0}
@@ -98,7 +112,7 @@ function MainFacePreview() {
                 value={Math.round(state.battery * 100)}
                 onChange={(e) => setBattery(Number(e.target.value) / 100)}
                 className="mt-4 w-full accent-[var(--wf-accent)]"
-                aria-label="Poziom baterii"
+                aria-label={tr("batteryLevel")}
               />
             </div>
 
@@ -116,6 +130,8 @@ function MainFacePreview() {
             </Link>
           </div>
         </section>
+
+        <LanguageSwitch />
       </div>
     </main>
   );
@@ -147,6 +163,7 @@ function CarGroup({
   current: string;
   onSelect: (id: string) => void;
 }) {
+  const { tr } = useLanguage();
   return (
     <div>
       <span
@@ -176,7 +193,7 @@ function CarGroup({
                 opacity: active ? 1 : 0.72,
               }}
             >
-              {car.name}
+              {tr(car.name)}
             </button>
           );
         })}

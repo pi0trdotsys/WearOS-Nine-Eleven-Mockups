@@ -20,16 +20,17 @@ Celem był spokojny, futurystyczny wygląd: prawie czarne tło, jeden pomarańcz
 
 ## Zrzuty ekranu
 
-| Konfigurator | Mid-engine hypercar | 60s muscle fastback | Ekran zawsze włączony |
+| Konfigurator | Hypercar z centralnym silnikiem | Muscle car fastback z lat 60. | Ekran zawsze włączony |
 |---|---|---|---|
-| ![Podgląd tarczy, a pod nim lista samochodów, przełącznik formatu godziny i suwak baterii](docs/screenshots/configurator.png) | ![Okrągła tarcza z pomarańczową sylwetką hypercara, godziną 10:09, krokami, temperaturą i baterią](docs/screenshots/main-hypercar.png) | ![Ta sama tarcza z sylwetką klasycznego fastbacka](docs/screenshots/main-classic.png) | ![Czarna wersja always-on z samochodem jako cienkim pomarańczowym konturem](docs/screenshots/aod.png) |
+| ![Podgląd tarczy, a pod nim lista samochodów, przełącznik formatu godziny i suwak baterii](docs/screenshots/pl/configurator.png) | ![Okrągła tarcza z pomarańczową sylwetką hypercara, godziną 10:09, krokami, temperaturą i baterią](docs/screenshots/pl/main-hypercar.png) | ![Ta sama tarcza z sylwetką klasycznego fastbacka](docs/screenshots/pl/main-classic.png) | ![Czarna wersja always-on z samochodem jako cienkim pomarańczowym konturem](docs/screenshots/pl/aod.png) |
 
 ## Funkcje
 
 - **Podgląd na żywo.** Zegar chodzi, a pierścień minut się przesuwa, tak jak na zegarku.
-- **Sześć sylwetek samochodów.** Trzy nowoczesne (mid-engine hypercar, electric hyper-sedan, grand tourer) i trzy klasyki (60s muscle fastback, 70s wedge, 50s roadster).
+- **Sześć sylwetek samochodów.** Trzy nowoczesne (hypercar z centralnym silnikiem, elektryczny hipersedan, grand tourer) i trzy klasyki (muscle car fastback z lat 60., klin z lat 70., roadster z lat 50.).
 - **Szybkie przełączniki.** Godzina w formacie 24 h albo 12 h i suwak poziomu baterii.
 - **Ekran zawsze włączony.** Osobny widok z całkiem czarnym tłem i samochodem w postaci konturu, co jest bezpieczniejsze dla wyświetlacza.
+- **Po polsku i po angielsku.** Strony i napisy na tarczy są w języku przeglądarki, a zmienisz go na dole strony.
 - **Ostre w każdym rozmiarze.** Samochody i pierścień to rysunki wektorowe (SVG), bez obrazów.
 - **Gotowe do przekazania.** Położenia są w siatce 480×480 zegarka, a dane potrzebne tarczy opisują typy.
 
@@ -59,6 +60,7 @@ Otwórz <http://localhost:8080>, by zobaczyć ekran główny, i <http://localhos
 | `WatchShell.tsx` | koperta zegarka wokół tarczy |
 | `types.ts` | dane potrzebne tarczy, czyli umowa dla prawdziwej wersji |
 | `useWatchFaceState.ts` | zegar i dane przykładowe |
+| `src/lib/i18n.ts` | wszystkie teksty po polsku i angielsku |
 | `src/routes/index.tsx`, `src/routes/aod.tsx` | dwa ekrany |
 
 Kroki, temperatura i energia to wartości przykładowe. Prawdziwe pojawiają się dopiero na zegarku.
@@ -73,6 +75,7 @@ Kroki, temperatura i energia to wartości przykładowe. Prawdziwe pojawiają si�
 
 ```bash
 bun run lint      # ESLint, uruchamia go też CI
+bun run test      # testy tekstów w obu językach, uruchamia je też CI
 bun run format    # Prettier
 bun run build     # wersja produkcyjna, buduje ją też CI
 bun run preview   # pokazuje gotową wersję
@@ -85,7 +88,6 @@ Projekt jest połączony z [edytorem Lovable](https://lovable.dev/projects/02fba
 Projekt aktywny. Wygląd został już przeniesiony na [prawdziwą tarczę](https://github.com/pi0trdotsys/WearOS-Nine-Eleven/blob/main/README.pl.md), która potem poszła własną drogą: ma godzinę siedmiosegmentową, trzy samochody i dziewięć motywów kolorystycznych. Znane ograniczenia:
 
 - To tylko makieta. Nie działa na zegarku i nie czyta prawdziwych danych.
-- Napisy na tarczy są tylko po polsku.
 
 ## Licencja
 

@@ -1,3 +1,4 @@
+import { useLanguage } from "@/lib/language";
 import { getCar } from "./cars";
 
 interface Props {
@@ -8,6 +9,7 @@ interface Props {
 }
 
 export function CarSilhouette({ carId, ambient = false, className }: Props) {
+  const { tr } = useLanguage();
   const car = getCar(carId);
 
   return (
@@ -15,7 +17,7 @@ export function CarSilhouette({ carId, ambient = false, className }: Props) {
       viewBox={car.viewBox}
       className={className}
       role="img"
-      aria-label={car.name}
+      aria-label={tr(car.name)}
       style={{ overflow: "visible" }}
     >
       {ambient ? (

@@ -1,3 +1,5 @@
+import { useLanguage } from "@/lib/language";
+
 interface Props {
   /** 0..1 */
   energy: number;
@@ -6,6 +8,7 @@ interface Props {
 
 /** Top-of-face energy readout: tiny label, value, and a 16-segment bar. */
 export function EnergyBadge({ energy, ambient = false }: Props) {
+  const { tr } = useLanguage();
   const pct = Math.round(energy * 100);
   const segments = 16;
   const filled = Math.round(energy * segments);
@@ -22,7 +25,7 @@ export function EnergyBadge({ energy, ambient = false }: Props) {
           opacity: ambient ? 0.6 : 1,
         }}
       >
-        ENERGIA
+        {tr("faceEnergy")}
       </span>
       <span className="flex items-baseline gap-[3px]">
         <span

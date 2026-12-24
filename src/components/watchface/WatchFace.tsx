@@ -1,3 +1,4 @@
+import { useLanguage } from "@/lib/language";
 import { CarSilhouette } from "./CarSilhouette";
 import { EnergyBadge } from "./EnergyBadge";
 import { MetricRow } from "./MetricRow";
@@ -13,12 +14,13 @@ interface Props {
 
 export function WatchFace({ state, size = 480 }: Props) {
   const { now, use24Hour, battery, energy, steps, temperatureC, carId, ambient } = state;
+  const { language, tr } = useLanguage();
 
   const metrics: MetricSpec[] = [
-    { label: "KROKI", value: steps.toLocaleString("pl-PL") },
-    { label: "TEMP", value: String(Math.round(temperatureC)), unit: "°" },
+    { label: tr("faceSteps"), value: steps.toLocaleString(language) },
+    { label: tr("faceTemperature"), value: String(Math.round(temperatureC)), unit: "°" },
     {
-      label: "BATERIA",
+      label: tr("faceBattery"),
       value: String(Math.round(battery * 100)),
       unit: "%",
       accent: true,
