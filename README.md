@@ -22,7 +22,7 @@ The goal was a calm, futuristic look: near-black background, one orange accent a
 
 | Configurator | Mid-engine hypercar | 60s muscle fastback | Always-on display |
 |---|---|---|---|
-| ![Watch face preview with a list of cars, the time format switch and the battery slider below it](docs/screenshots/configurator.png) | ![Round watch face with an orange hypercar silhouette, the time 10:09, steps, temperature and battery](docs/screenshots/main-hypercar.png) | ![The same watch face with a classic fastback silhouette](docs/screenshots/main-classic.png) | ![Black always-on version with the car as a thin orange outline](docs/screenshots/aod.png) |
+| ![Watch face preview with a list of cars, the time format switch and the battery slider below it](docs/screenshots/en/configurator.png) | ![Round watch face with an orange hypercar silhouette, the time 10:09, steps, temperature and battery](docs/screenshots/en/main-hypercar.png) | ![The same watch face with a classic fastback silhouette](docs/screenshots/en/main-classic.png) | ![Black always-on version with the car as a thin orange outline](docs/screenshots/en/aod.png) |
 
 ## Features
 
@@ -30,6 +30,7 @@ The goal was a calm, futuristic look: near-black background, one orange accent a
 - **Six car silhouettes.** Three modern (mid-engine hypercar, electric hyper-sedan, grand tourer) and three classics (60s muscle fastback, 70s wedge, 50s roadster).
 - **Quick switches.** 24-hour or 12-hour time and a slider for the battery level.
 - **Always-on display.** A separate screen with a pure black background and the car as an outline, which is safer for the display.
+- **In Polish and English.** The pages and the labels on the watch face follow the language of your browser, and you can switch it at the bottom of the page.
 - **Sharp at any size.** Cars and the ring are vector drawings (SVG), without images.
 - **Ready to hand over.** Positions use the 480×480 grid of the watch, and the data the face needs is described by types.
 
@@ -59,6 +60,7 @@ Open <http://localhost:8080> for the main screen and <http://localhost:8080/aod>
 | `WatchShell.tsx` | the watch case around the face |
 | `types.ts` | data the watch face needs, a contract for the real implementation |
 | `useWatchFaceState.ts` | the clock and the sample data |
+| `src/lib/i18n.ts` | all texts in Polish and English |
 | `src/routes/index.tsx`, `src/routes/aod.tsx` | the two screens |
 
 Steps, temperature and energy are sample values. The real ones come only in the watch app.
@@ -73,6 +75,7 @@ Steps, temperature and energy are sample values. The real ones come only in the 
 
 ```bash
 bun run lint      # ESLint, also run by CI
+bun run test      # tests of the texts in both languages, also run by CI
 bun run format    # Prettier
 bun run build     # production build, also run by CI
 bun run preview   # shows the finished build
@@ -85,7 +88,6 @@ The project is connected to the [Lovable editor](https://lovable.dev/projects/02
 Active. The design has already been carried over to the [real watch face](https://github.com/pi0trdotsys/WearOS-Nine-Eleven), which has since gone its own way: it uses a seven-segment clock, three cars and nine color themes. Known limits:
 
 - This is only a mockup. It does not run on a watch and does not read any real data.
-- Labels on the watch face are only in Polish.
 
 ## License
 

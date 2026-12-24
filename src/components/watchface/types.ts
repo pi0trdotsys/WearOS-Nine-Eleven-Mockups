@@ -3,13 +3,15 @@
  * These types are the hand-off contract for the native implementation.
  */
 
+import type { TextKey } from "@/lib/i18n";
+
 export type CarEra = "modern" | "classic";
 
 export interface CarSpec {
   /** Stable id used for persistence / complication config. */
   id: string;
-  /** Display name shown in the mockup control strip only (never on the face). */
-  name: string;
+  /** Key of the display name shown in the mockup control strip only (never on the face). */
+  name: TextKey;
   era: CarEra;
   /** SVG viewBox the paths are authored in. */
   viewBox: string;
@@ -22,7 +24,7 @@ export interface CarSpec {
 }
 
 export interface MetricSpec {
-  /** Tiny uppercase label, e.g. "KROKI". */
+  /** Tiny uppercase label, e.g. "STEPS". */
   label: string;
   value: string;
   /** Small trailing unit glyph, e.g. "%" or "°". */
